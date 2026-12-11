@@ -124,3 +124,11 @@ vim.keymap.set("n", "<c-right>", "<cmd>TmuxNavigateRight<cr>", { desc = "Navigat
 -- --- Buffers ---
 vim.keymap.set("n", "<leader>X", ":bufdo bd<cr>", { silent = true, desc = "Close all buffers" })
 
+
+-- --- Ask Claude (answer in a float; see lua/claude_explain.lua) ---
+vim.keymap.set("n", "<leader>ac", function() require("claude_explain").ask(false) end, { desc = "Claude: ask about symbol" })
+vim.keymap.set("x", "<leader>ac", function() require("claude_explain").ask(true) end, { desc = "Claude: ask about selection" })
+vim.keymap.set("n", "<leader>aC", function() require("claude_explain").explain(false) end, { desc = "Claude: explain function" })
+vim.keymap.set("x", "<leader>aC", function() require("claude_explain").explain(true) end, { desc = "Claude: explain selection" })
+vim.keymap.set("n", "<leader>aa", function() require("claude_explain").focus() end, { desc = "Claude: show / hide answer window" })
+vim.keymap.set("n", "<C-p>", function() require("claude_explain").jump() end, { desc = "Claude: jump into / out of answer window" })
