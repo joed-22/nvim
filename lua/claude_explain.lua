@@ -11,7 +11,9 @@ local MODEL_EXPLAIN = "sonnet" -- <leader>aC
 local MODEL_ASK = "opus"       -- <leader>ac and every follow-up
 local MAX_WIDTH = 84
 local SPINNER = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
-local BRIEF = "Answer briefly, with no preamble. Cite file:line where useful. "
+local BRIEF = "Give the direct answer first, in at most 5 short lines total, with no preamble. "
+  .. "Cite file:line. Leave out background and caveats unless they change the answer; "
+  .. "I will ask a follow-up if I want more. "
   .. "You may read and search this repository for context. Do not ask me questions."
 
 local current -- the latest conversation (its float may be hidden)
